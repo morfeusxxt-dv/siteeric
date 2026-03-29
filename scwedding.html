@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1a1614">
+<title>SC Wedding — Fotografia de Casamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* ──────────────────────────────────────────────
+   TOKENS
+────────────────────────────────────────────── */
+:root{
+  --cream:#faf8f4;
+  --ivory:#fff9f2;
+  --gold:#b8966a;
+  --gold-l:#d4b896;
+  --gold-d:#8a6e48;
+  --dark:#181412;
+  --char:#2b2220;
+  --muted:#7a6e68;
+  --rose:#e8d9cc;
+  --r:0; /* scroll ratio for parallax */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+button,input,textarea,select{font-family:inherit;cursor:pointer;}
+
+/* ──────────────────────────────────────────────
+   SCROLLBAR
+────────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--gold-l);border-radius:2px;}
+
+/* ──────────────────────────────────────────────
+   NAV
+────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:18px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,box-shadow .4s;
+}
+#nav.solid{
+  background:rgba(250,248,244,.94);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 rgba(184,150,106,.15);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.55rem;font-weight:400;letter-spacing:.06em;
+  color:var(--dark);text-decoration:none;line-height:1;
+}
+.nav-logo span{color:var(--gold);}
+.nav-logo sub{font-size:.55em;letter-spacing:.2em;font-weight:300;vertical-align:bottom;color:var(--muted);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-admin{
+  font-size:.65rem;font-weight:300;letter-spacing:.16em;
+  text-transform:uppercase;padding:9px 18px;
+  border:1px solid var(--gold);background:transparent;color:var(--gold);
+  transition:all .25s;
+}
+.nav-admin:hover{background:var(--gold);color:var(--cream);}
+.ham{
+  width:36px;height:36px;background:none;border:none;
+  display:flex;flex-direction:column;justify-content:center;
+  gap:5px;padding:4px;
+}
+.ham span{
+  display:block;height:1px;background:var(--dark);
+  transition:transform .3s,opacity .3s,width .3s;
+}
+.ham span:last-child{width:60%;margin-left:auto;}
+.ham.open span:first-child{transform:translateY(6px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:last-child{width:100%;transform:translateY(-6px) rotate(-45deg);}
+
+/* Mobile menu */
+.mob-menu{
+  position:fixed;inset:0;z-index:190;
+  background:var(--dark);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:36px;
+  transform:translateX(100%);transition:transform .45s cubic-bezier(.77,0,.175,1);
+}
+.mob-menu.open{transform:translateX(0);}
+.mob-menu a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem;font-weight:300;font-style:italic;
+  color:var(--cream);text-decoration:none;letter-spacing:.04em;
+  transition:color .2s;
+}
+.mob-menu a:hover{color:var(--gold-l);}
+.mob-menu-divider{width:40px;height:1px;background:var(--gold-d);}
+
+/* Desktop nav links */
+.desk-links{display:none;}
+@media(min-width:768px){
+  .desk-links{display:flex;gap:32px;list-style:none;}
+  .desk-links a{
+    font-size:.68rem;font-weight:300;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--char);text-decoration:none;
+    transition:color .25s;
+  }
+  .desk-links a:hover{color:var(--gold);}
+  .ham{display:none;}
+  #nav{padding:20px 48px;}
+}
+
+/* ──────────────────────────────────────────────
+   HERO
+────────────────────────────────────────────── */
+.hero{
+  height:100svh;min-height:600px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  transition:opacity .5s;
+}
+.hero-bg img{filter:brightness(.72) saturate(.9);}
+.hero-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 60% 50%,transparent 30%,rgba(24,20,18,.55) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  height:100%;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 24px 64px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:18px;
+  opacity:0;animation:fadeUp .7s .3s forwards;
+}
+.hero-badge-line{width:32px;height:1px;background:var(--gold-l);}
+.hero-badge-text{
+  font-size:.62rem;font-weight:300;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold-l);
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,10vw,6.5rem);
+  font-weight:300;line-height:1.02;color:#fff;
+  opacity:0;animation:fadeUp .8s .5s forwards;
+}
+.hero-title em{font-style:italic;color:var(--gold-l);}
+.hero-sub{
+  margin-top:18px;font-size:clamp(.85rem,2.5vw,1rem);
+  font-weight:200;line-height:1.75;color:rgba(255,255,255,.7);
+  max-width:480px;
+  opacity:0;animation:fadeUp .8s .7s forwards;
+}
+.hero-ctas{
+  margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;
+  opacity:0;animation:fadeUp .8s .9s forwards;
+}
+.btn-gold{
+  padding:15px 36px;background:var(--gold);color:var(--cream);
+  font-size:.72rem;font-weight:300;letter-spacing:.18em;
+  text-transform:uppercase;border:none;
+  transition:background .25s,transform .2s;
+  min-height:50px;
+}
+.btn-gold:hover{background:var(--gold-d);transform:translateY(-2px);}
+.btn-outline{
+  padding:14px 32px;border:1px solid rgba(255,255,255,.4);
+  background:transparent;color:rgba(255,255,255,.85);
+  font-size:.72rem;font-weight:300;letter-spacing:.18em;
+  text-transform:uppercase;
+  transition:border-color .25s,color .25s;
+  min-height:50px;
+}
+.btn-outline:hover{border-color:#fff;color:#fff;}
+.hero-scroll{
+  position:absolute;bottom:30px;right:24px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn 1s 1.2s forwards;
+}
+.hero-scroll span{
+  font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);writing-mode:vertical-rl;
+}
+.scroll-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);animation:bounce 2s ease-in-out infinite;
+}
+@media(min-width:768px){
+  .hero-content{padding:0 80px 80px;}
+  .hero-scroll{bottom:48px;right:48px;}
+}
+
+/* ──────────────────────────────────────────────
+   SECTION HEADER
+────────────────────────────────────────────── */
+.sec-head{text-align:center;padding:64px 24px 48px;}
+.sec-eye{
+  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,6vw,3.4rem);font-weight:300;
+  line-height:1.1;color:var(--dark);
+}
+.sec-title em{font-style:italic;color:var(--gold);}
+.sec-desc{
+  margin-top:16px;font-size:.9rem;font-weight:200;
+  line-height:1.8;color:var(--muted);
+  max-width:520px;margin-left:auto;margin-right:auto;
+}
+@media(min-width:768px){.sec-head{padding:80px 48px 56px;}}
+
+/* ──────────────────────────────────────────────
+   STORY GALLERY — CHAPTERS
+────────────────────────────────────────────── */
+.chapters{padding:0 0 80px;}
+
+/* Chapter: alternating layout */
+.chapter{
+  display:grid;grid-template-columns:1fr;
+  margin-bottom:6px;position:relative;
+  overflow:hidden;
+}
+.chapter-img{
+  aspect-ratio:4/5;position:relative;overflow:hidden;
+}
+.chapter-img img{
+  transition:transform 1s cubic-bezier(.25,.46,.45,.94),filter .8s;
+  filter:brightness(.88) saturate(.85);
+}
+.chapter:hover .chapter-img img{
+  transform:scale(1.06);filter:brightness(.95) saturate(1);
+}
+
+/* Story overlay on image */
+.chapter-num{
+  position:absolute;top:20px;left:20px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:.65rem;font-weight:400;letter-spacing:.28em;
+  text-transform:uppercase;color:rgba(255,255,255,.7);
+  background:rgba(24,20,18,.35);
+  backdrop-filter:blur(6px);
+  padding:6px 14px;
+}
+.chapter-text{
+  padding:32px 24px 36px;background:var(--ivory);
+  display:flex;flex-direction:column;gap:10px;
+}
+.chapter-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;
+  line-height:1.1;color:var(--dark);
+}
+.chapter-title em{font-style:italic;color:var(--gold);}
+.chapter-desc{
+  font-size:.87rem;font-weight:200;line-height:1.85;
+  color:var(--muted);
+}
+.chapter-tag{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+}
+.chapter-tag-line{width:24px;height:1px;background:var(--gold);}
+.chapter-tag-label{
+  font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+}
+
+/* Desktop: alternating side */
+@media(min-width:700px){
+  .chapter{grid-template-columns:1fr 1fr;min-height:420px;}
+  .chapter-img{aspect-ratio:unset;}
+  .chapter-text{padding:48px 56px;justify-content:center;}
+  .chapter.rev .chapter-img{order:2;}
+  .chapter.rev .chapter-text{order:1;}
+}
+@media(min-width:1024px){
+  .chapter{min-height:520px;}
+  .chapter-text{padding:64px 72px;}
+  .chapter-title{font-size:2.2rem;}
+}
+
+/* ──────────────────────────────────────────────
+   FULL BLEED QUOTE
+────────────────────────────────────────────── */
+.full-quote{
+  position:relative;overflow:hidden;
+  padding:80px 24px;text-align:center;
+}
+.full-quote-bg{
+  position:absolute;inset:0;
+}
+.full-quote-bg img{filter:brightness(.45) saturate(.7);}
+.full-quote-content{position:relative;z-index:1;}
+.full-quote-mark{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;line-height:.6;color:var(--gold-l);opacity:.5;
+}
+.full-quote-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,4vw,2.4rem);font-weight:300;
+  font-style:italic;color:#fff;line-height:1.4;
+  max-width:680px;margin:16px auto 0;
+}
+.full-quote-author{
+  margin-top:24px;font-size:.65rem;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold-l);
+}
+@media(min-width:768px){.full-quote{padding:120px 48px;}}
+
+/* ──────────────────────────────────────────────
+   MINI GRID (extra photos)
+────────────────────────────────────────────── */
+.mini-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;padding:0 0 6px;
+}
+.mini-item{
+  aspect-ratio:1;overflow:hidden;position:relative;
+}
+.mini-item img{transition:transform .7s ease,filter .7s;}
+.mini-item:hover img{transform:scale(1.08);filter:brightness(1)saturate(1);}
+.mini-item img{filter:brightness(.9)saturate(.85);}
+.mini-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(24,20,18,.65)0%,transparent 55%);
+  opacity:0;transition:opacity .3s;
+  display:flex;align-items:flex-end;padding:18px;
+}
+.mini-item:hover .mini-overlay{opacity:1;}
+.mini-overlay-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;color:#fff;
+}
+@media(min-width:600px){
+  .mini-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(min-width:900px){
+  .mini-grid{grid-template-columns:repeat(4,1fr);}
+}
+
+/* ──────────────────────────────────────────────
+   STATS
+────────────────────────────────────────────── */
+.stats{
+  background:var(--dark);padding:56px 24px;
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:40px;
+}
+.stat{text-align:center;}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.2rem;font-weight:300;color:var(--gold-l);
+  line-height:1;
+}
+.stat-n sup{font-size:1.2rem;vertical-align:super;}
+.stat-l{
+  font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(255,255,255,.35);
+  margin-top:8px;
+}
+@media(min-width:600px){
+  .stats{grid-template-columns:repeat(4,1fr);padding:72px 48px;}
+}
+
+/* ──────────────────────────────────────────────
+   ABOUT
+────────────────────────────────────────────── */
+.about{
+  display:grid;grid-template-columns:1fr;
+  gap:0;
+}
+.about-img{
+  aspect-ratio:4/5;overflow:hidden;
+  position:relative;
+}
+.about-img img{filter:brightness(.9)saturate(.85);transition:transform 1s;}
+.about:hover .about-img img{transform:scale(1.04);}
+.about-text{
+  padding:48px 24px 56px;
+  background:var(--ivory);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-text .sec-eye{text-align:left;}
+.about-text .sec-title{text-align:left;margin-bottom:20px;}
+.about-body{
+  font-size:.9rem;font-weight:200;line-height:1.9;
+  color:var(--muted);margin-bottom:28px;
+}
+.about-sig{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-style:italic;color:var(--gold);
+}
+@media(min-width:768px){
+  .about{grid-template-columns:1fr 1fr;}
+  .about-img{aspect-ratio:unset;min-height:560px;}
+  .about-text{padding:64px 72px;}
+}
+
+/* ──────────────────────────────────────────────
+   TESTIMONIALS
+────────────────────────────────────────────── */
+.testis{padding:64px 24px 80px;background:var(--cream);}
+.testis .sec-head{padding-top:0;}
+.testi-scroll{
+  display:flex;gap:16px;overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding-bottom:4px;
+}
+.testi-scroll::-webkit-scrollbar{display:none;}
+.testi-card{
+  flex:0 0 85vw;max-width:380px;
+  border:1px solid rgba(184,150,106,.2);
+  background:var(--ivory);padding:36px 32px;
+  scroll-snap-align:start;
+  position:relative;
+  transition:box-shadow .3s;
+}
+.testi-card:hover{box-shadow:0 16px 48px rgba(184,150,106,.12);}
+.testi-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;line-height:.8;
+  color:var(--gold-l);opacity:.35;
+  margin-bottom:4px;
+}
+.testi-stars{color:var(--gold);font-size:.85rem;margin-bottom:10px;letter-spacing:2px;}
+.testi-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-style:italic;
+  line-height:1.7;color:var(--char);margin-bottom:24px;
+}
+.testi-name{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.testi-date{font-size:.7rem;color:var(--muted);margin-top:4px;}
+.testi-dots{
+  display:flex;justify-content:center;gap:8px;margin-top:24px;
+}
+.testi-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--rose);border:none;padding:0;
+  transition:background .3s,transform .3s;cursor:pointer;
+}
+.testi-dot.act{background:var(--gold);transform:scale(1.3);}
+@media(min-width:768px){
+  .testis{padding:80px 48px;}
+  .testi-card{flex:0 0 360px;}
+}
+
+/* ──────────────────────────────────────────────
+   CTA SECTION
+────────────────────────────────────────────── */
+.cta-wrap{
+  position:relative;overflow:hidden;
+  padding:80px 24px;text-align:center;
+}
+.cta-bg{position:absolute;inset:0;}
+.cta-bg img{filter:brightness(.35)saturate(.6);}
+.cta-content{position:relative;z-index:1;}
+.cta-eye{
+  font-size:.62rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold-l);
+  margin-bottom:16px;
+}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,7vw,3.8rem);
+  font-weight:300;color:#fff;line-height:1.1;
+  margin-bottom:36px;
+}
+.cta-title em{font-style:italic;color:var(--gold-l);}
+.cta-btns{
+  display:flex;flex-wrap:wrap;
+  justify-content:center;gap:14px;
+}
+.btn-wa{
+  padding:16px 36px;background:#25d366;color:#fff;
+  font-size:.72rem;font-weight:400;letter-spacing:.14em;
+  text-transform:uppercase;border:none;
+  display:flex;align-items:center;gap:10px;
+  min-height:52px;transition:background .25s,transform .2s;
+}
+.btn-wa:hover{background:#1da851;transform:translateY(-2px);}
+.btn-ig{
+  padding:16px 36px;border:1px solid rgba(255,255,255,.4);
+  background:transparent;color:rgba(255,255,255,.85);
+  font-size:.72rem;font-weight:300;letter-spacing:.16em;
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+  min-height:52px;transition:all .25s;
+}
+.btn-ig:hover{border-color:#fff;color:#fff;}
+@media(min-width:768px){.cta-wrap{padding:120px 48px;}}
+
+/* ──────────────────────────────────────────────
+   FOOTER
+────────────────────────────────────────────── */
+footer{
+  background:var(--dark);padding:48px 24px 36px;
+}
+.footer-inner{
+  display:flex;flex-direction:column;
+  gap:28px;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;letter-spacing:.08em;
+  color:var(--cream);
+}
+.footer-logo span{color:var(--gold);}
+.footer-tagline{
+  font-size:.75rem;color:rgba(255,255,255,.3);
+  letter-spacing:.12em;margin-top:4px;
+}
+.footer-links{
+  display:flex;flex-wrap:wrap;gap:20px;
+}
+.footer-links a{
+  font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.35);
+  text-decoration:none;transition:color .25s;
+}
+.footer-links a:hover{color:var(--gold-l);}
+.footer-copy{
+  font-size:.65rem;color:rgba(255,255,255,.18);
+  letter-spacing:.1em;border-top:1px solid rgba(255,255,255,.06);
+  padding-top:24px;margin-top:8px;
+}
+@media(min-width:768px){
+  footer{padding:56px 48px 40px;}
+  .footer-inner{flex-direction:row;justify-content:space-between;align-items:flex-end;}
+}
+
+/* ──────────────────────────────────────────────
+   REVEAL ANIMATIONS
+────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* ──────────────────────────────────────────────
+   FLOATING WA BUTTON (mobile)
+────────────────────────────────────────────── */
+.float-wa{
+  position:fixed;bottom:22px;right:20px;z-index:150;
+  width:56px;height:56px;border-radius:50%;
+  background:#25d366;border:none;
+  box-shadow:0 8px 24px rgba(37,211,102,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;transition:transform .2s,box-shadow .2s;
+}
+.float-wa:hover{transform:scale(1.08);box-shadow:0 12px 32px rgba(37,211,102,.5);}
+
+/* ──────────────────────────────────────────────
+   DIVIDER ORNAMENT
+────────────────────────────────────────────── */
+.ornament{
+  display:flex;align-items:center;gap:16px;
+  padding:0 24px;margin:60px 0 0;
+}
+.ornament-line{flex:1;height:1px;background:var(--rose);}
+.ornament-icon{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;color:var(--gold);font-style:italic;
+}
+@media(min-width:768px){.ornament{padding:0 48px;}}
+
+/* ══════════════════════════════════════════════
+   MODAL LOGIN
+══════════════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(24,20,18,.88);backdrop-filter:blur(8px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .35s;
+}
+.overlay.on{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--cream);width:100%;max-width:480px;
+  padding:48px 32px 40px;
+  transform:translateY(60px);transition:transform .4s cubic-bezier(.23,1,.32,1);
+  position:relative;
+}
+.overlay.on .modal{transform:translateY(0);}
+.modal-x{
+  position:absolute;top:18px;right:22px;
+  font-size:1.1rem;background:none;border:none;color:var(--muted);
+  transition:color .2s;
+}
+.modal-x:hover{color:var(--dark);}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:300;margin-bottom:6px;
+}
+.modal-sub{font-size:.8rem;color:var(--muted);margin-bottom:36px;}
+.f-group{margin-bottom:20px;}
+.f-label{
+  display:block;font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:9px;
+}
+.f-input{
+  width:100%;padding:13px 16px;
+  border:1px solid rgba(184,150,106,.28);
+  background:var(--ivory);color:var(--dark);
+  font-size:.9rem;font-weight:200;
+  outline:none;transition:border-color .25s;
+  -webkit-appearance:none;border-radius:0;
+}
+.f-input:focus{border-color:var(--gold);}
+.f-err{font-size:.75rem;color:#c0614a;margin-top:7px;display:none;}
+.btn-submit{
+  width:100%;padding:15px;background:var(--dark);
+  color:var(--cream);font-size:.72rem;font-weight:300;
+  letter-spacing:.2em;text-transform:uppercase;
+  border:none;transition:background .25s;min-height:50px;
+}
+.btn-submit:hover{background:var(--gold);}
+@media(min-width:600px){
+  .overlay{align-items:center;}
+  .modal{max-width:460px;padding:56px 48px 48px;}
+}
+
+/* ══════════════════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════════════════ */
+#admin{
+  position:fixed;inset:0;z-index:800;
+  background:var(--ivory);overflow-y:auto;
+  transform:translateX(100%);
+  transition:transform .5s cubic-bezier(.77,0,.175,1);
+}
+#admin.on{transform:translateX(0);}
+.admin-hd{
+  background:var(--dark);padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;
+}
+.admin-hd-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:var(--cream);letter-spacing:.08em;
+}
+.admin-hd-logo span{color:var(--gold);}
+.admin-hd-close{
+  font-size:.65rem;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,255,255,.45);
+  background:none;border:none;transition:color .2s;
+}
+.admin-hd-close:hover{color:var(--gold-l);}
+.admin-body{padding:40px 24px 80px;}
+@media(min-width:768px){
+  .admin-body{padding:56px 48px 80px;}
+}
+.a-sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:300;margin-bottom:6px;color:var(--dark);
+}
+.a-sec-sub{font-size:.8rem;color:var(--muted);margin-bottom:28px;}
+.a-divider{border:none;border-top:1px solid var(--rose);margin:48px 0;}
+
+/* Admin photo grid */
+.a-photo-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;margin-bottom:40px;
+}
+@media(min-width:600px){.a-photo-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:900px){.a-photo-grid{grid-template-columns:repeat(4,1fr);}}
+
+.a-slot{
+  position:relative;aspect-ratio:4/5;overflow:hidden;
+  border:2px dashed rgba(184,150,106,.28);
+  background:var(--cream);transition:border-color .25s;
+}
+.a-slot:hover{border-color:var(--gold);}
+.a-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.a-slot-ov{
+  position:absolute;inset:0;
+  background:rgba(24,20,18,.55);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+  opacity:0;transition:opacity .25s;padding:8px;
+}
+.a-slot:hover .a-slot-ov{opacity:1;}
+.a-slot-lbl{
+  font-size:.58rem;letter-spacing:.15em;
+  text-transform:uppercase;color:rgba(255,255,255,.75);
+  text-align:center;
+}
+.a-slot-btn{
+  font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 16px;border:1px solid var(--gold-l);
+  background:transparent;color:var(--gold-l);transition:all .2s;
+}
+.a-slot-btn:hover{background:var(--gold-l);color:var(--dark);}
+.a-slot input[type=file]{display:none;}
+.a-slot-empty{
+  position:absolute;inset:0;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.a-slot-empty-icon{font-size:1.4rem;opacity:.35;}
+.a-slot-empty-txt{font-size:.6rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+
+/* Chapter editor */
+.chapter-edit-list{display:flex;flex-direction:column;gap:16px;margin-bottom:36px;}
+.chapter-edit{
+  border:1px solid var(--rose);padding:20px;background:var(--cream);
+}
+.chapter-edit-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;cursor:pointer;
+}
+.chapter-edit-hd-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;color:var(--dark);
+}
+.chapter-edit-toggle{
+  font-size:.7rem;color:var(--gold);background:none;border:none;
+  transition:transform .3s;
+}
+.chapter-edit-toggle.open{transform:rotate(180deg);}
+.chapter-edit-body{display:none;}
+.chapter-edit-body.open{display:block;}
+
+/* Admin form fields */
+.a-grid-2{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:600px){.a-grid-2{grid-template-columns:1fr 1fr;}}
+.a-fg{margin-bottom:16px;}
+.a-fg:last-child{margin-bottom:0;}
+.a-lbl{
+  display:block;font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+}
+.a-inp{
+  width:100%;padding:11px 14px;
+  border:1px solid rgba(184,150,106,.25);
+  background:var(--ivory);color:var(--dark);
+  font-size:.88rem;font-weight:200;outline:none;
+  transition:border-color .25s;-webkit-appearance:none;border-radius:0;
+}
+.a-inp:focus{border-color:var(--gold);}
+textarea.a-inp{resize:vertical;min-height:90px;}
+.a-save{
+  padding:13px 40px;background:var(--dark);
+  color:var(--cream);font-size:.68rem;font-weight:300;
+  letter-spacing:.2em;text-transform:uppercase;
+  border:none;transition:background .25s;min-height:48px;
+}
+.a-save:hover{background:var(--gold);}
+.a-success{
+  display:none;padding:12px 18px;margin-top:14px;
+  background:rgba(80,150,80,.1);border:1px solid rgba(80,150,80,.25);
+  color:#3d7a3d;font-size:.78rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ FLOATING WA ═══════ -->
+<button class="float-wa" id="floatWa" title="WhatsApp">💬</button>
+
+<!-- ═══════ HAMBURGER MENU ═══════ -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#historia" onclick="closeMob()">Nossa História</a>
+  <div class="mob-menu-divider"></div>
+  <a href="#sobre" onclick="closeMob()">Sobre</a>
+  <div class="mob-menu-divider"></div>
+  <a href="#depoimentos" onclick="closeMob()">Depoimentos</a>
+  <div class="mob-menu-divider"></div>
+  <a href="#contato" onclick="closeMob()">Contato</a>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo" id="navLogo">SC<span>&nbsp;</span>Wedding<sub id="navSub">Fotografia</sub></a>
+  <div class="nav-right">
+    <ul class="desk-links">
+      <li><a href="#historia">Galeria</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="nav-admin" id="openLoginBtn">Admin</button>
+    <button class="ham" id="ham"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"><img id="heroImg" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85" alt="Hero"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-line"></div>
+      <span class="hero-badge-text" id="heroBadge">Fotografia de Casamentos · Ceará</span>
+    </div>
+    <h1 class="hero-title" id="heroTitle">Momentos que<br>ficam para <em>sempre</em></h1>
+    <p class="hero-sub" id="heroSub">Capturamos a emoção real do seu grande dia com luz, arte e sentimento que atravessam o tempo.</p>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="scrollTo('historia')">Ver Portfólio</button>
+      <button class="btn-outline" onclick="scrollTo('contato')">Agendar Sessão</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══════ ORNAMENT ═══════ -->
+<div class="ornament"><div class="ornament-line"></div><div class="ornament-icon">♡</div><div class="ornament-line"></div></div>
+
+<!-- ═══════ SECTION HEADER ═══════ -->
+<div class="sec-head reveal" id="historia">
+  <p class="sec-eye" id="galleryEye">A História de Amor em Imagens</p>
+  <h2 class="sec-title" id="galleryTitle">Cada foto conta<br>um <em>capítulo único</em></h2>
+  <p class="sec-desc" id="galleryDesc">Do primeiro olhar ao "sim" — preservamos cada instante com a delicadeza que ele merece.</p>
+</div>
+
+<!-- ═══════ CHAPTERS ═══════ -->
+<section class="chapters" id="chaptersSection">
+
+  <div class="chapter reveal" id="ch0">
+    <div class="chapter-img">
+      <img id="chImg0" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=900&q=80" alt="">
+      <div class="chapter-num" id="chNum0">Cap. 01</div>
+    </div>
+    <div class="chapter-text">
+      <div class="chapter-tag"><div class="chapter-tag-line"></div><span class="chapter-tag-label" id="chTag0">O Começo</span></div>
+      <h3 class="chapter-title" id="chTitle0">A Chegada da <em>Noiva</em></h3>
+      <p class="chapter-desc" id="chDesc0">O momento em que as portas se abrem e o tempo parece pausar. O véu, o vestido, o nervosismo misturado com alegria — tudo isso merece ser eternizado com a delicadeza que o instante pede.</p>
+    </div>
+  </div>
+
+  <div class="chapter rev reveal" id="ch1">
+    <div class="chapter-img">
+      <img id="chImg1" src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=900&q=80" alt="">
+      <div class="chapter-num" id="chNum1">Cap. 02</div>
+    </div>
+    <div class="chapter-text">
+      <div class="chapter-tag"><div class="chapter-tag-line"></div><span class="chapter-tag-label" id="chTag1">Os Detalhes</span></div>
+      <h3 class="chapter-title" id="chTitle1">Cada <em>Detalhe</em> Importa</h3>
+      <p class="chapter-desc" id="chDesc1">As flores cuidadosamente escolhidas, o buquê que tremeu nas mãos, a aliança sobre o véu. São os pequenos detalhes que transformam memórias em obras de arte.</p>
+    </div>
+  </div>
+
+  <div class="chapter reveal" id="ch2">
+    <div class="chapter-img">
+      <img id="chImg2" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&q=80" alt="">
+      <div class="chapter-num" id="chNum2">Cap. 03</div>
+    </div>
+    <div class="chapter-text">
+      <div class="chapter-tag"><div class="chapter-tag-line"></div><span class="chapter-tag-label" id="chTag2">A Cerimônia</span></div>
+      <h3 class="chapter-title" id="chTitle2">O <em>Sim</em> que Muda Tudo</h3>
+      <p class="chapter-desc" id="chDesc2">Diante de todos os que amam, duas almas escolhem uma à outra. Esse instante não tem preço — e não pode ser perdido. Nossa lente captura a emoção pura desse sim eterno.</p>
+    </div>
+  </div>
+
+  <div class="chapter rev reveal" id="ch3">
+    <div class="chapter-img">
+      <img id="chImg3" src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=900&q=80" alt="">
+      <div class="chapter-num" id="chNum3">Cap. 04</div>
+    </div>
+    <div class="chapter-text">
+      <div class="chapter-tag"><div class="chapter-tag-line"></div><span class="chapter-tag-label" id="chTag3">As Emoções</span></div>
+      <h3 class="chapter-title" id="chTitle3">Lágrimas de <em>Felicidade</em></h3>
+      <p class="chapter-desc" id="chDesc3">A emoção que escapa nos olhos do noivo ao ver sua amada, ou nas mãos que se unem pela primeira vez. Somos especialistas em capturar o que as palavras não conseguem descrever.</p>
+    </div>
+  </div>
+
+  <div class="chapter reveal" id="ch4">
+    <div class="chapter-img">
+      <img id="chImg4" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&q=80" alt="">
+      <div class="chapter-num" id="chNum4">Cap. 05</div>
+    </div>
+    <div class="chapter-text">
+      <div class="chapter-tag"><div class="chapter-tag-line"></div><span class="chapter-tag-label" id="chTag4">O Casal</span></div>
+      <h3 class="chapter-title" id="chTitle4">Unidos para <em>Sempre</em></h3>
+      <p class="chapter-desc" id="chDesc4">O momento do casal a sós, ainda na euforia do dia, com a leveza de quem acaba de viver o maior dia de suas vidas. Retratos cheios de amor genuíno e conexão real.</p>
+    </div>
+  </div>
+
+  <div class="chapter rev reveal" id="ch5">
+    <div class="chapter-img">
+      <img id="chImg5" src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=900&q=80" alt="">
+      <div class="chapter-num" id="chNum5">Cap. 06</div>
+    </div>
+    <div class="chapter-text">
+      <div class="chapter-tag"><div class="chapter-tag-line"></div><span class="chapter-tag-label" id="chTag5">A Celebração</span></div>
+      <h3 class="chapter-title" id="chTitle5">A Festa que <em>Transborda</em></h3>
+      <p class="chapter-desc" id="chDesc5">Dança, risos, abraços e brindis. A recepção é onde a história continua sendo escrita, com cada convidado fazendo parte desse capítulo inesquecível de amor e alegria.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════ FULL QUOTE ═══════ -->
+<div class="full-quote reveal">
+  <div class="full-quote-bg"><img id="quoteImg" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80" alt=""></div>
+  <div class="full-quote-content">
+    <div class="full-quote-mark">"</div>
+    <p class="full-quote-text" id="quoteText">Um casamento é um dia. Um bom casamento é uma vida inteira. Nossas fotos guardam os dois.</p>
+    <p class="full-quote-author" id="quoteAuthor">— SC Wedding</p>
+  </div>
+</div>
+
+<!-- ═══════ MINI GRID ═══════ -->
+<div class="ornament" style="margin-top:64px;"><div class="ornament-line"></div><div class="ornament-icon">✦</div><div class="ornament-line"></div></div>
+<div class="sec-head reveal">
+  <p class="sec-eye">Momentos Especiais</p>
+  <h2 class="sec-title">Mais <em>memórias</em></h2>
+</div>
+<div class="mini-grid reveal">
+  <div class="mini-item"><img id="mini1" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL1">Detalhes</span></div></div>
+  <div class="mini-item"><img id="mini2" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL2">Cerimônia</span></div></div>
+  <div class="mini-item"><img id="mini3" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL3">Casal</span></div></div>
+  <div class="mini-item"><img id="mini4" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL4">Família</span></div></div>
+  <div class="mini-item"><img id="mini5" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL5">Flores</span></div></div>
+  <div class="mini-item"><img id="mini6" src="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL6">Celebração</span></div></div>
+  <div class="mini-item"><img id="mini7" src="https://images.unsplash.com/photo-1606216840931-cdfd5dc2cbce?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL7">Alianças</span></div></div>
+  <div class="mini-item"><img id="mini8" src="https://images.unsplash.com/photo-1553808989-9d36e946d6c7?w=600&q=75" alt=""><div class="mini-overlay"><span class="mini-overlay-label" id="miniL8">Festa</span></div></div>
+</div>
+
+<!-- ═══════ STATS ═══════ -->
+<div class="stats reveal">
+  <div class="stat"><div class="stat-n" id="sN1">0</div><div class="stat-l" id="sL1">Casamentos Realizados</div></div>
+  <div class="stat"><div class="stat-n" id="sN2">0</div><div class="stat-l" id="sL2">Anos de Experiência</div></div>
+  <div class="stat"><div class="stat-n" id="sN3">0<sup>k</sup></div><div class="stat-l" id="sL3">Fotos Entregues</div></div>
+  <div class="stat"><div class="stat-n" id="sN4">0</div><div class="stat-l" id="sL4">Estados Atendidos</div></div>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="sobre">
+  <div class="about-img reveal">
+    <img id="aboutImg" src="https://images.unsplash.com/photo-1625731052193-7e4dd698b7f8?w=800&q=80" alt="SC Wedding">
+  </div>
+  <div class="about-text reveal" style="transition-delay:.12s">
+    <p class="sec-eye" id="aboutEye">Sobre Nós</p>
+    <h2 class="sec-title" id="aboutTitle">A arte de eternizar <em>amor</em></h2>
+    <p class="about-body" id="aboutBody">Somos apaixonados por histórias de amor. Desde 2015 percorremos o Brasil capturando cerimônias com um olhar autêntico — valorizando cada detalhe, cada olhar, cada lágrima de felicidade.<br><br>Nossa abordagem é discreta e próxima: queremos que você esqueça a câmera e viva intensamente o momento. O resultado são imagens que emocionam década após década.</p>
+    <div class="about-sig" id="aboutSig">SC Wedding</div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section class="testis reveal" id="depoimentos">
+  <div class="sec-head" style="padding-top:0">
+    <p class="sec-eye" id="testiEye">Depoimentos</p>
+    <h2 class="sec-title" id="testiTitle">O que os casais <em>dizem</em></h2>
+  </div>
+  <div class="testi-scroll" id="testiScroll">
+    <div class="testi-card" id="tc0">
+      <div class="testi-q">"</div>
+      <div class="testi-stars" id="ts0">★★★★★</div>
+      <p class="testi-text" id="tt0">As fotos ficaram incríveis. Cada imagem conta uma história e nos emociona toda vez que abrimos o álbum. Trabalho incrível!</p>
+      <div class="testi-name" id="tn0">Ana & Pedro</div>
+      <div class="testi-date" id="td0">Casamento em Fortaleza, 2024</div>
+    </div>
+    <div class="testi-card" id="tc1">
+      <div class="testi-q">"</div>
+      <div class="testi-stars" id="ts1">★★★★★</div>
+      <p class="testi-text" id="tt1">Profissionalismo e sensibilidade únicos. Discretos durante a cerimônia mas capturaram absolutamente tudo. Recomendo sem hesitar!</p>
+      <div class="testi-name" id="tn1">Camila & Lucas</div>
+      <div class="testi-date" id="td1">Casamento em Jericoacoara, 2024</div>
+    </div>
+    <div class="testi-card" id="tc2">
+      <div class="testi-q">"</div>
+      <div class="testi-stars" id="ts2">★★★★★</div>
+      <p class="testi-text" id="tt2">Superou todas as nossas expectativas. As fotos são arte pura — luz, ângulo, emoção. Nossa família não para de elogiar cada detalhe.</p>
+      <div class="testi-name" id="tn2">Juliana & Rafael</div>
+      <div class="testi-date" id="td2">Casamento em Canindé, 2023</div>
+    </div>
+    <div class="testi-card" id="tc3">
+      <div class="testi-q">"</div>
+      <div class="testi-stars" id="ts3">★★★★★</div>
+      <p class="testi-text" id="tt3">Desde o planejamento até a entrega das fotos, tudo foi perfeito. Um time que realmente se importa com a história de cada casal.</p>
+      <div class="testi-name" id="tn3">Fernanda & Marcos</div>
+      <div class="testi-date" id="td3">Casamento em Fortaleza, 2023</div>
+    </div>
+  </div>
+  <div class="testi-dots" id="testiDots">
+    <button class="testi-dot act" onclick="scrollTesti(0)"></button>
+    <button class="testi-dot" onclick="scrollTesti(1)"></button>
+    <button class="testi-dot" onclick="scrollTesti(2)"></button>
+    <button class="testi-dot" onclick="scrollTesti(3)"></button>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta-wrap reveal" id="contato">
+  <div class="cta-bg"><img id="ctaImg" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=80" alt=""></div>
+  <div class="cta-content">
+    <p class="cta-eye" id="ctaEye">Reserve sua data</p>
+    <h2 class="cta-title" id="ctaTitle">Vamos contar a história<br>do seu <em>grande dia?</em></h2>
+    <div class="cta-btns">
+      <button class="btn-wa" id="waBtn">💬 Chamar no WhatsApp</button>
+      <button class="btn-ig" id="igBtn">📸 Ver Instagram</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SC<span>&nbsp;</span>Wedding</div>
+      <div class="footer-tagline" id="footerTagline">Fotografia de Casamentos · Ceará, Brasil</div>
+    </div>
+    <div>
+      <div class="footer-links">
+        <a href="#" id="fInsta">Instagram</a>
+        <a href="#" id="fFace">Facebook</a>
+        <a href="#" id="fWa">WhatsApp</a>
+      </div>
+      <div class="footer-copy" id="footerCopy">© 2025 SC Wedding · Todos os direitos reservados</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ LOGIN MODAL ═══════ -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="modal-x" id="closeLoginBtn">✕</button>
+    <h2 class="modal-title">Área Admin</h2>
+    <p class="modal-sub">Entre com suas credenciais para gerenciar o site.</p>
+    <div class="f-group">
+      <label class="f-label">Usuário</label>
+      <input class="f-input" type="text" id="loginUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="f-group">
+      <label class="f-label">Senha</label>
+      <input class="f-input" type="password" id="loginPass" placeholder="••••••" autocomplete="current-password">
+      <p class="f-err" id="loginErr">Usuário ou senha incorretos.</p>
+    </div>
+    <button class="btn-submit" id="loginBtn">Entrar →</button>
+  </div>
+</div>
+
+<!-- ═══════ ADMIN PANEL ═══════ -->
+<div id="admin">
+  <div class="admin-hd">
+    <div class="admin-hd-logo">SC<span>&nbsp;</span>Wedding · <em style="font-style:italic;font-weight:200;font-size:.85em">Painel Admin</em></div>
+    <button class="admin-hd-close" id="closeAdminBtn">← Fechar</button>
+  </div>
+  <div class="admin-body">
+
+    <!-- ── FOTOS HERO & CAPÍTULOS ── -->
+    <h2 class="a-sec-title">Foto Principal (Hero)</h2>
+    <p class="a-sec-sub">Foto de destaque exibida no topo da página.</p>
+    <div class="a-photo-grid" style="grid-template-columns:1fr;max-width:260px;margin-bottom:36px;">
+      <div class="a-slot" id="aHero" onclick="document.getElementById('fHero').click()">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=70" id="aHeroThumb">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Foto Hero</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fHero" accept="image/*" onchange="swapImg(this,'heroImg','aHeroThumb')">
+      </div>
+    </div>
+
+    <hr class="a-divider">
+
+    <!-- ── CAPÍTULOS ── -->
+    <h2 class="a-sec-title">Capítulos da História</h2>
+    <p class="a-sec-sub">Edite as fotos e textos de cada capítulo da galeria principal.</p>
+
+    <div class="a-photo-grid">
+      <div class="a-slot" id="aCh0" onclick="document.getElementById('fCh0').click()">
+        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=300&q=65" id="aCh0T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Cap. 01</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCh0" accept="image/*" onchange="swapImg(this,'chImg0','aCh0T')">
+      </div>
+      <div class="a-slot" id="aCh1" onclick="document.getElementById('fCh1').click()">
+        <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=300&q=65" id="aCh1T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Cap. 02</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCh1" accept="image/*" onchange="swapImg(this,'chImg1','aCh1T')">
+      </div>
+      <div class="a-slot" id="aCh2" onclick="document.getElementById('fCh2').click()">
+        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=300&q=65" id="aCh2T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Cap. 03</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCh2" accept="image/*" onchange="swapImg(this,'chImg2','aCh2T')">
+      </div>
+      <div class="a-slot" id="aCh3" onclick="document.getElementById('fCh3').click()">
+        <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=300&q=65" id="aCh3T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Cap. 04</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCh3" accept="image/*" onchange="swapImg(this,'chImg3','aCh3T')">
+      </div>
+      <div class="a-slot" id="aCh4" onclick="document.getElementById('fCh4').click()">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=300&q=65" id="aCh4T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Cap. 05</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCh4" accept="image/*" onchange="swapImg(this,'chImg4','aCh4T')">
+      </div>
+      <div class="a-slot" id="aCh5" onclick="document.getElementById('fCh5').click()">
+        <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=300&q=65" id="aCh5T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Cap. 06</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCh5" accept="image/*" onchange="swapImg(this,'chImg5','aCh5T')">
+      </div>
+    </div>
+
+    <!-- Text editors per chapter -->
+    <div class="chapter-edit-list" id="chEditList">
+      <!-- Generated by JS -->
+    </div>
+
+    <hr class="a-divider">
+
+    <!-- ── MINI GRID FOTOS ── -->
+    <h2 class="a-sec-title">Fotos Extras (Mini Grid)</h2>
+    <p class="a-sec-sub">8 fotos adicionais exibidas na seção "Mais Memórias". Clique para trocar.</p>
+    <div class="a-photo-grid">
+      <div class="a-slot" onclick="document.getElementById('fM1').click()">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=300&q=65" id="aMini1T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 1</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM1" accept="image/*" onchange="swapImg(this,'mini1','aMini1T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM2').click()">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=300&q=65" id="aMini2T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 2</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM2" accept="image/*" onchange="swapImg(this,'mini2','aMini2T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM3').click()">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=300&q=65" id="aMini3T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 3</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM3" accept="image/*" onchange="swapImg(this,'mini3','aMini3T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM4').click()">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=300&q=65" id="aMini4T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 4</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM4" accept="image/*" onchange="swapImg(this,'mini4','aMini4T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM5').click()">
+        <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=300&q=65" id="aMini5T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 5</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM5" accept="image/*" onchange="swapImg(this,'mini5','aMini5T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM6').click()">
+        <img src="https://images.unsplash.com/photo-1535378273068-9bb67d5beacd?w=300&q=65" id="aMini6T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 6</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM6" accept="image/*" onchange="swapImg(this,'mini6','aMini6T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM7').click()">
+        <img src="https://images.unsplash.com/photo-1606216840931-cdfd5dc2cbce?w=300&q=65" id="aMini7T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 7</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM7" accept="image/*" onchange="swapImg(this,'mini7','aMini7T')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fM8').click()">
+        <img src="https://images.unsplash.com/photo-1553808989-9d36e946d6c7?w=300&q=65" id="aMini8T">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Extra 8</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fM8" accept="image/*" onchange="swapImg(this,'mini8','aMini8T')">
+      </div>
+    </div>
+
+    <hr class="a-divider">
+
+    <!-- ── FOTO SOBRE E QUOTE ── -->
+    <h2 class="a-sec-title">Fotos de Suporte</h2>
+    <p class="a-sec-sub">Foto da seção "Sobre" e foto de fundo da citação central.</p>
+    <div class="a-photo-grid" style="grid-template-columns:1fr 1fr;max-width:360px;">
+      <div class="a-slot" onclick="document.getElementById('fAbout').click()">
+        <img src="https://images.unsplash.com/photo-1625731052193-7e4dd698b7f8?w=300&q=65" id="aAboutT">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Foto Sobre</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fAbout" accept="image/*" onchange="swapImg(this,'aboutImg','aAboutT')">
+      </div>
+      <div class="a-slot" onclick="document.getElementById('fQuote').click()">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=300&q=65" id="aQuoteT">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Fundo Citação</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fQuote" accept="image/*" onchange="swapImg(this,'quoteImg','aQuoteT')">
+      </div>
+    </div>
+    <div class="a-photo-grid" style="grid-template-columns:1fr;max-width:180px;margin-top:10px;">
+      <div class="a-slot" onclick="document.getElementById('fCta').click()">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=300&q=65" id="aCtaT">
+        <div class="a-slot-ov"><span class="a-slot-lbl">Fundo CTA</span><button class="a-slot-btn">Trocar</button></div>
+        <input type="file" id="fCta" accept="image/*" onchange="swapImg(this,'ctaImg','aCtaT')">
+      </div>
+    </div>
+
+    <hr class="a-divider">
+
+    <!-- ── TEXTOS GERAIS ── -->
+    <h2 class="a-sec-title">Textos da Página</h2>
+    <p class="a-sec-sub">Edite todos os textos exibidos na landing page.</p>
+
+    <div class="a-grid-2">
+      <div class="a-fg"><label class="a-lbl">Hero — Subtítulo (badge)</label><input class="a-inp" id="aHeroBadge" value="Fotografia de Casamentos · Ceará"></div>
+      <div class="a-fg"><label class="a-lbl">Hero — Título principal</label><input class="a-inp" id="aHeroTitle" value="Momentos que ficam para sempre"></div>
+      <div class="a-fg" style="grid-column:1/-1"><label class="a-lbl">Hero — Descrição</label><textarea class="a-inp" id="aHeroSub" rows="2">Capturamos a emoção real do seu grande dia com luz, arte e sentimento que atravessam o tempo.</textarea></div>
+      <div class="a-fg"><label class="a-lbl">Citação central</label><textarea class="a-inp" id="aQuoteText" rows="3">Um casamento é um dia. Um bom casamento é uma vida inteira. Nossas fotos guardam os dois.</textarea></div>
+      <div class="a-fg"><label class="a-lbl">Autor da citação</label><input class="a-inp" id="aQuoteAuthor" value="— SC Wedding"></div>
+      <div class="a-fg"><label class="a-lbl">Sobre — Título</label><input class="a-inp" id="aAboutTitle" value="A arte de eternizar amor"></div>
+      <div class="a-fg" style="grid-column:1/-1"><label class="a-lbl">Sobre — Texto</label><textarea class="a-inp" id="aAboutBody" rows="4">Somos apaixonados por histórias de amor. Desde 2015 percorremos o Brasil capturando cerimônias com um olhar autêntico — valorizando cada detalhe, cada olhar, cada lágrima de felicidade.</textarea></div>
+      <div class="a-fg"><label class="a-lbl">Assinatura (Sobre)</label><input class="a-inp" id="aAboutSig" value="SC Wedding"></div>
+      <div class="a-fg"><label class="a-lbl">CTA — Título</label><input class="a-inp" id="aCtaTitle" value="Vamos contar a história do seu grande dia?"></div>
+    </div>
+
+    <hr class="a-divider">
+
+    <!-- ── DEPOIMENTOS ── -->
+    <h2 class="a-sec-title">Depoimentos</h2>
+    <p class="a-sec-sub">Edite os 4 depoimentos exibidos na página.</p>
+    <div id="testiEditList"></div>
+
+    <hr class="a-divider">
+
+    <!-- ── NUMEROS ── -->
+    <h2 class="a-sec-title">Números / Estatísticas</h2>
+    <p class="a-sec-sub">Valores exibidos na faixa de números animados.</p>
+    <div class="a-grid-2">
+      <div class="a-fg"><label class="a-lbl">Casamentos realizados</label><input class="a-inp" type="number" id="aSt1" value="350"></div>
+      <div class="a-fg"><label class="a-lbl">Label 1</label><input class="a-inp" id="aSL1" value="Casamentos Realizados"></div>
+      <div class="a-fg"><label class="a-lbl">Anos de experiência</label><input class="a-inp" type="number" id="aSt2" value="10"></div>
+      <div class="a-fg"><label class="a-lbl">Label 2</label><input class="a-inp" id="aSL2" value="Anos de Experiência"></div>
+      <div class="a-fg"><label class="a-lbl">Fotos (mil)</label><input class="a-inp" type="number" id="aSt3" value="80"></div>
+      <div class="a-fg"><label class="a-lbl">Label 3</label><input class="a-inp" id="aSL3" value="Fotos Entregues"></div>
+      <div class="a-fg"><label class="a-lbl">Estados atendidos</label><input class="a-inp" type="number" id="aSt4" value="12"></div>
+      <div class="a-fg"><label class="a-lbl">Label 4</label><input class="a-inp" id="aSL4" value="Estados Atendidos"></div>
+    </div>
+
+    <hr class="a-divider">
+
+    <!-- ── CONTATOS & LINKS ── -->
+    <h2 class="a-sec-title">Contatos & Redes Sociais</h2>
+    <p class="a-sec-sub">Configure os links e números de contato.</p>
+    <div class="a-grid-2">
+      <div class="a-fg"><label class="a-lbl">WhatsApp (com DDD)</label><input class="a-inp" id="aWa" placeholder="+55 85 99999-9999"></div>
+      <div class="a-fg"><label class="a-lbl">Mensagem WhatsApp</label><input class="a-inp" id="aWaMsg" value="Olá! Vim pelo site e quero saber sobre fotografia de casamento."></div>
+      <div class="a-fg"><label class="a-lbl">Instagram (URL)</label><input class="a-inp" id="aIg" placeholder="https://instagram.com/scwedding"></div>
+      <div class="a-fg"><label class="a-lbl">Facebook (URL)</label><input class="a-inp" id="aFb" placeholder="https://facebook.com/scwedding"></div>
+      <div class="a-fg"><label class="a-lbl">Texto do Rodapé</label><input class="a-inp" id="aFooter" value="Fotografia de Casamentos · Ceará, Brasil"></div>
+      <div class="a-fg"><label class="a-lbl">Copyright</label><input class="a-inp" id="aCopy" value="© 2025 SC Wedding · Todos os direitos reservados"></div>
+    </div>
+
+    <button class="a-save" id="aSaveBtn">Salvar Todas as Alterações →</button>
+    <div class="a-success" id="aSuccess">✓ Alterações salvas com sucesso!</div>
+
+    <hr class="a-divider">
+
+    <!-- ── SENHA ── -->
+    <h2 class="a-sec-title">Alterar Senha</h2>
+    <p class="a-sec-sub">Senha padrão: <strong>admin123</strong>. Altere após o primeiro acesso.</p>
+    <div class="a-grid-2">
+      <div class="a-fg"><label class="a-lbl">Nova Senha</label><input class="a-inp" type="password" id="newP" placeholder="••••••"></div>
+      <div class="a-fg"><label class="a-lbl">Confirmar Senha</label><input class="a-inp" type="password" id="confP" placeholder="••••••"></div>
+    </div>
+    <button class="a-save" id="aPassBtn" style="margin-top:20px">Atualizar Senha →</button>
+    <div class="a-success" id="aPassOk">✓ Senha atualizada!</div>
+
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────
+     JAVASCRIPT
+───────────────────────────────────────────── -->
+<script>
+/* ── DATA ── */
+const CHAPTERS = [
+  {num:'Cap. 01',tag:'O Começo',title:'A Chegada da Noiva',desc:'O momento em que as portas se abrem e o tempo parece pausar. O véu, o vestido, o nervosismo misturado com alegria — tudo isso merece ser eternizado com a delicadeza que o instante pede.'},
+  {num:'Cap. 02',tag:'Os Detalhes',title:'Cada Detalhe Importa',desc:'As flores cuidadosamente escolhidas, o buquê que tremeu nas mãos, a aliança sobre o véu. São os pequenos detalhes que transformam memórias em obras de arte.'},
+  {num:'Cap. 03',tag:'A Cerimônia',title:'O Sim que Muda Tudo',desc:'Diante de todos os que amam, duas almas escolhem uma à outra. Esse instante não tem preço — e não pode ser perdido. Nossa lente captura a emoção pura desse sim eterno.'},
+  {num:'Cap. 04',tag:'As Emoções',title:'Lágrimas de Felicidade',desc:'A emoção que escapa nos olhos do noivo ao ver sua amada, ou nas mãos que se unem pela primeira vez. Somos especialistas em capturar o que as palavras não conseguem descrever.'},
+  {num:'Cap. 05',tag:'O Casal',title:'Unidos para Sempre',desc:'O momento do casal a sós, ainda na euforia do dia, com a leveza de quem acaba de viver o maior dia de suas vidas. Retratos cheios de amor genuíno e conexão real.'},
+  {num:'Cap. 06',tag:'A Celebração',title:'A Festa que Transborda',desc:'Dança, risos, abraços e brindis. A recepção é onde a história continua sendo escrita, com cada convidado fazendo parte desse capítulo inesquecível de amor e alegria.'},
+];
+const TESTIS = [
+  {name:'Ana & Pedro',date:'Casamento em Fortaleza, 2024',text:'As fotos ficaram incríveis. Cada imagem conta uma história e nos emociona toda vez que abrimos o álbum. Trabalho incrível!'},
+  {name:'Camila & Lucas',date:'Casamento em Jericoacoara, 2024',text:'Profissionalismo e sensibilidade únicos. Discretos durante a cerimônia mas capturaram absolutamente tudo. Recomendo sem hesitar!'},
+  {name:'Juliana & Rafael',date:'Casamento em Canindé, 2023',text:'Superou todas as nossas expectativas. As fotos são arte pura — luz, ângulo, emoção. Nossa família não para de elogiar cada detalhe.'},
+  {name:'Fernanda & Marcos',date:'Casamento em Fortaleza, 2023',text:'Desde o planejamento até a entrega das fotos, tudo foi perfeito. Um time que realmente se importa com a história de cada casal.'},
+];
+
+/* ── UTILS ── */
+function qs(s){return document.querySelector(s);}
+function qid(id){return document.getElementById(id);}
+function getData(){try{return JSON.parse(localStorage.getItem('scwData')||'{}');}catch{return {};}}
+function setData(d){localStorage.setItem('scwData',JSON.stringify(d));}
+function getPass(){return localStorage.getItem('scwPass')||'admin123';}
+function scrollTo(id){qid(id)&&qid(id).scrollIntoView({behavior:'smooth'});}
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>{
+  qid('nav').classList.toggle('solid',window.scrollY>40);
+});
+const ham=qid('ham'), mobMenu=qid('mobMenu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');
+  mobMenu.classList.toggle('open');
+  document.body.style.overflow=mobMenu.classList.contains('open')?'hidden':'';
+});
+function closeMob(){
+  ham.classList.remove('open');mobMenu.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ── COUNTER ── */
+function animCount(el,target,dur=1600,suffix=''){
+  let s=null;
+  const step=ts=>{
+    if(!s)s=ts;
+    const p=Math.min((ts-s)/dur,1);
+    el.innerHTML=Math.floor(p*target)+(suffix||'');
+    if(p<1)requestAnimationFrame(step);
+    else el.innerHTML=target+(suffix||'');
+  };
+  requestAnimationFrame(step);
+}
+let counted=false;
+const statsObs=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!counted){
+    counted=true;
+    const d=getData();
+    animCount(qid('sN1'),parseInt(d.st1||350));
+    animCount(qid('sN2'),parseInt(d.st2||10));
+    qid('sN3').innerHTML='0<sup>k</sup>';
+    animCount(qid('sN3'),parseInt(d.st3||80),'','<sup>k</sup>');
+    animCount(qid('sN4'),parseInt(d.st4||12));
+  }
+},{threshold:.3});
+statsObs.observe(qs('.stats'));
+
+/* ── TESTIMONIALS SCROLL ── */
+function scrollTesti(i){
+  const track=qid('testiScroll');
+  const card=track.children[i];
+  if(card) track.scrollTo({left:card.offsetLeft,behavior:'smooth'});
+  document.querySelectorAll('.testi-dot').forEach((d,j)=>d.classList.toggle('act',j===i));
+}
+qid('testiScroll').addEventListener('scroll',function(){
+  const cards=[...this.children];
+  const mid=this.scrollLeft+this.offsetWidth/2;
+  let ci=0;let mn=Infinity;
+  cards.forEach((c,i)=>{
+    const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);
+    if(d<mn){mn=d;ci=i;}
+  });
+  document.querySelectorAll('.testi-dot').forEach((d,j)=>d.classList.toggle('act',j===ci));
+});
+
+/* ── IMAGE SWAP ── */
+function swapImg(input,pageId,thumbId){
+  if(!input.files||!input.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const src=e.target.result;
+    const pg=qid(pageId);if(pg)pg.src=src;
+    const th=qid(thumbId);if(th)th.src=src;
+    try{localStorage.setItem('scwImg_'+pageId,src);}catch(ex){}
+  };
+  r.readAsDataURL(input.files[0]);
+  input.value='';
+}
+
+/* ── RESTORE IMAGES ── */
+const IMG_IDS=['heroImg','chImg0','chImg1','chImg2','chImg3','chImg4','chImg5',
+  'mini1','mini2','mini3','mini4','mini5','mini6','mini7','mini8',
+  'aboutImg','quoteImg','ctaImg'];
+const THUMB_MAP={heroImg:'aHeroThumb',chImg0:'aCh0T',chImg1:'aCh1T',chImg2:'aCh2T',
+  chImg3:'aCh3T',chImg4:'aCh4T',chImg5:'aCh5T',
+  mini1:'aMini1T',mini2:'aMini2T',mini3:'aMini3T',mini4:'aMini4T',
+  mini5:'aMini5T',mini6:'aMini6T',mini7:'aMini7T',mini8:'aMini8T',
+  aboutImg:'aAboutT',quoteImg:'aQuoteT',ctaImg:'aCtaT'};
+IMG_IDS.forEach(id=>{
+  const s=localStorage.getItem('scwImg_'+id);
+  if(s){
+    const el=qid(id);if(el)el.src=s;
+    const th=THUMB_MAP[id]?qid(THUMB_MAP[id]):null;if(th)th.src=s;
+  }
+});
+
+/* ── LOGIN ── */
+qid('openLoginBtn').addEventListener('click',()=>{
+  qid('loginOverlay').classList.add('on');
+  qid('loginErr').style.display='none';
+  qid('loginUser').value='';qid('loginPass').value='';
+  setTimeout(()=>qid('loginUser').focus(),300);
+});
+qid('closeLoginBtn').addEventListener('click',()=>qid('loginOverlay').classList.remove('on'));
+qid('loginOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('on');});
+qid('loginBtn').addEventListener('click',doLogin);
+qid('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function doLogin(){
+  if(qid('loginUser').value.trim()==='admin'&&qid('loginPass').value===getPass()){
+    qid('loginOverlay').classList.remove('on');
+    openAdmin();
+  } else {
+    qid('loginErr').style.display='block';
+  }
+}
+
+/* ── ADMIN OPEN/CLOSE ── */
+function openAdmin(){
+  loadAdminFields();
+  qid('admin').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+qid('closeAdminBtn').addEventListener('click',()=>{
+  qid('admin').classList.remove('on');
+  document.body.style.overflow='';
+});
+
+/* ── CHAPTER EDITORS (dynamic) ── */
+function buildChapterEditors(){
+  const list=qid('chEditList');
+  const d=getData();
+  list.innerHTML='';
+  CHAPTERS.forEach((c,i)=>{
+    const saved=(d.chapters&&d.chapters[i])||{};
+    const num=saved.num||c.num, tag=saved.tag||c.tag;
+    const title=saved.title||c.title, desc=saved.desc||c.desc;
+    const div=document.createElement('div');
+    div.className='chapter-edit';
+    div.innerHTML=`
+      <div class="chapter-edit-hd" onclick="toggleChEdit(${i})">
+        <span class="chapter-edit-hd-title">${num} — ${title}</span>
+        <button class="chapter-edit-toggle" id="chTog${i}">▾</button>
+      </div>
+      <div class="chapter-edit-body" id="chEdit${i}">
+        <div class="a-grid-2" style="margin-top:4px;">
+          <div class="a-fg"><label class="a-lbl">Número</label><input class="a-inp" id="chN${i}" value="${num}"></div>
+          <div class="a-fg"><label class="a-lbl">Tag / Subtítulo</label><input class="a-inp" id="chT${i}" value="${tag}"></div>
+          <div class="a-fg" style="grid-column:1/-1"><label class="a-lbl">Título</label><input class="a-inp" id="chTi${i}" value="${title}"></div>
+          <div class="a-fg" style="grid-column:1/-1"><label class="a-lbl">Descrição</label><textarea class="a-inp" id="chD${i}" rows="3">${desc}</textarea></div>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+function toggleChEdit(i){
+  const body=qid('chEdit'+i), tog=qid('chTog'+i);
+  const open=body.classList.toggle('open');
+  tog.classList.toggle('open',open);
+}
+
+/* ── TESTI EDITORS ── */
+function buildTestiEditors(){
+  const list=qid('testiEditList');
+  const d=getData();
+  list.innerHTML='';
+  TESTIS.forEach((t,i)=>{
+    const saved=(d.testis&&d.testis[i])||{};
+    const div=document.createElement('div');
+    div.className='chapter-edit';
+    div.innerHTML=`
+      <div class="chapter-edit-hd" onclick="toggleTi(${i})">
+        <span class="chapter-edit-hd-title">${saved.name||t.name}</span>
+        <button class="chapter-edit-toggle" id="tiTog${i}">▾</button>
+      </div>
+      <div class="chapter-edit-body" id="tiEdit${i}">
+        <div class="a-grid-2" style="margin-top:4px;">
+          <div class="a-fg"><label class="a-lbl">Nome do Casal</label><input class="a-inp" id="tiN${i}" value="${saved.name||t.name}"></div>
+          <div class="a-fg"><label class="a-lbl">Data / Local</label><input class="a-inp" id="tiD${i}" value="${saved.date||t.date}"></div>
+          <div class="a-fg" style="grid-column:1/-1"><label class="a-lbl">Depoimento</label><textarea class="a-inp" id="tiT${i}" rows="3">${saved.text||t.text}</textarea></div>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+function toggleTi(i){
+  const b=qid('tiEdit'+i),t=qid('tiTog'+i);
+  const o=b.classList.toggle('open');t.classList.toggle('open',o);
+}
+
+/* ── LOAD ADMIN FIELDS ── */
+function loadAdminFields(){
+  buildChapterEditors();
+  buildTestiEditors();
+  const d=getData();
+  [['aHeroBadge','heroBadge'],['aHeroTitle','heroTitle'],['aHeroSub','heroSub'],
+   ['aQuoteText','quoteText'],['aQuoteAuthor','quoteAuthor'],
+   ['aAboutTitle','aboutTitle'],['aAboutBody','aboutBody'],['aAboutSig','aboutSig'],
+   ['aCtaTitle','ctaTitle']].forEach(([aid,did])=>{
+    if(d[did]!==undefined&&qid(aid))qid(aid).value=d[did];
+  });
+  if(d.wa)qid('aWa').value=d.wa;
+  if(d.waMsg)qid('aWaMsg').value=d.waMsg;
+  if(d.ig)qid('aIg').value=d.ig;
+  if(d.fb)qid('aFb').value=d.fb;
+  if(d.footerTagline)qid('aFooter').value=d.footerTagline;
+  if(d.copy)qid('aCopy').value=d.copy;
+  if(d.st1)qid('aSt1').value=d.st1;
+  if(d.st2)qid('aSt2').value=d.st2;
+  if(d.st3)qid('aSt3').value=d.st3;
+  if(d.st4)qid('aSt4').value=d.st4;
+  if(d.sl1)qid('aSL1').value=d.sl1;
+  if(d.sl2)qid('aSL2').value=d.sl2;
+  if(d.sl3)qid('aSL3').value=d.sl3;
+  if(d.sl4)qid('aSL4').value=d.sl4;
+}
+
+/* ── SAVE ── */
+qid('aSaveBtn').addEventListener('click',()=>{
+  const d=getData();
+  // Basic text fields
+  const txtMap={
+    heroBadge:'aHeroBadge',heroTitle:'aHeroTitle',heroSub:'aHeroSub',
+    quoteText:'aQuoteText',quoteAuthor:'aQuoteAuthor',
+    aboutTitle:'aAboutTitle',aboutBody:'aAboutBody',aboutSig:'aAboutSig',
+    ctaTitle:'aCtaTitle'
+  };
+  Object.entries(txtMap).forEach(([k,id])=>{const el=qid(id);if(el)d[k]=el.value;});
+  d.wa=qid('aWa').value; d.waMsg=qid('aWaMsg').value;
+  d.ig=qid('aIg').value; d.fb=qid('aFb').value;
+  d.footerTagline=qid('aFooter').value; d.copy=qid('aCopy').value;
+  d.st1=qid('aSt1').value;d.st2=qid('aSt2').value;
+  d.st3=qid('aSt3').value;d.st4=qid('aSt4').value;
+  d.sl1=qid('aSL1').value;d.sl2=qid('aSL2').value;
+  d.sl3=qid('aSL3').value;d.sl4=qid('aSL4').value;
+  // Chapters
+  d.chapters=CHAPTERS.map((_,i)=>({
+    num:qid('chN'+i)?.value||'',
+    tag:qid('chT'+i)?.value||'',
+    title:qid('chTi'+i)?.value||'',
+    desc:qid('chD'+i)?.value||'',
+  }));
+  // Testis
+  d.testis=TESTIS.map((_,i)=>({
+    name:qid('tiN'+i)?.value||'',
+    date:qid('tiD'+i)?.value||'',
+    text:qid('tiT'+i)?.value||'',
+  }));
+  setData(d);
+  applyData(d);
+  const s=qid('aSuccess');s.style.display='block';
+  setTimeout(()=>s.style.display='none',3000);
+});
+
+/* ── APPLY DATA TO PAGE ── */
+function applyData(d){
+  const set=(id,val,html=false)=>{const el=qid(id);if(el&&val!==undefined)(html?el.innerHTML=val:el.textContent=val);};
+  set('heroBadge',d.heroBadge); set('heroTitle',d.heroTitle); set('heroSub',d.heroSub);
+  set('quoteText',d.quoteText); set('quoteAuthor',d.quoteAuthor);
+  set('aboutTitle',d.aboutTitle); set('aboutBody',d.aboutBody,true); set('aboutSig',d.aboutSig);
+  set('ctaTitle',d.ctaTitle); set('footerTagline',d.footerTagline); set('footerCopy',d.copy);
+  // Chapter page elements
+  if(d.chapters) d.chapters.forEach((c,i)=>{
+    set('chNum'+i,c.num); set('chTag'+i,c.tag);
+    const tEl=qid('chTitle'+i);
+    if(tEl&&c.title)tEl.innerHTML=c.title.replace(/\*(.*?)\*/g,'<em>$1</em>');
+    set('chDesc'+i,c.desc);
+  });
+  // Testis
+  if(d.testis) d.testis.forEach((t,i)=>{
+    set('tn'+i,t.name); set('td'+i,t.date); set('tt'+i,t.text);
+  });
+  // Stats labels
+  if(d.sl1)set('sL1',d.sl1);if(d.sl2)set('sL2',d.sl2);
+  if(d.sl3)set('sL3',d.sl3);if(d.sl4)set('sL4',d.sl4);
+  // Contacts
+  const waNum=(d.wa||'').replace(/\D/g,'');
+  const waMsg=encodeURIComponent(d.waMsg||'Olá! Vim pelo site e quero saber sobre fotografia de casamento.');
+  const waUrl=waNum?'https://wa.me/'+waNum+'?text='+waMsg:'#';
+  qid('waBtn').onclick=()=>window.open(waUrl,'_blank');
+  qid('floatWa').onclick=()=>window.open(waUrl,'_blank');
+  qid('fWa').href=waUrl;
+  if(d.ig){qid('igBtn').onclick=()=>window.open(d.ig,'_blank');qid('fInsta').href=d.ig;}
+  if(d.fb)qid('fFace').href=d.fb;
+}
+applyData(getData());
+
+/* ── CHANGE PASS ── */
+qid('aPassBtn').addEventListener('click',()=>{
+  const np=qid('newP').value,cp=qid('confP').value;
+  if(!np)return alert('Digite a nova senha.');
+  if(np!==cp)return alert('As senhas não coincidem.');
+  localStorage.setItem('scwPass',np);
+  const s=qid('aPassOk');s.style.display='block';
+  qid('newP').value='';qid('confP').value='';
+  setTimeout(()=>s.style.display='none',3000);
+});
+
+/* ── DEFAULT BUTTONS ── */
+qid('waBtn').addEventListener('click',()=>{
+  const d=getData();const n=(d.wa||'').replace(/\D/g,'');
+  if(!n){alert('Configure o WhatsApp no painel admin.');return;}
+  window.open('https://wa.me/'+n,'_blank');
+});
+qid('igBtn').addEventListener('click',()=>{
+  const d=getData();window.open(d.ig||'https://instagram.com','_blank');
+});
+qid('floatWa').addEventListener('click',()=>{
+  const d=getData();const n=(d.wa||'').replace(/\D/g,'');
+  if(!n)return;
+  const msg=encodeURIComponent(d.waMsg||'Olá! Vim pelo site.');
+  window.open('https://wa.me/'+n+'?text='+msg,'_blank');
+});
+</script>
+</body>
+</html>
